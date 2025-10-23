@@ -5,18 +5,18 @@ This brief diagram shows how the Health Goal microservice fits into a MACH ecosy
 ```mermaid
 flowchart LR
   subgraph Browser
-    UI[Consumer UI (React)]
+    UI["Consumer UI (React)"]
   end
 
   subgraph CDN
-    Static[Static Assets / CDN]
+    Static["Static Assets / CDN"]
   end
 
   subgraph MACH["MACH Ecosystem"]
-    Auth[Identity Service / OAuth2]
-    API[Health Goal Microservice<br/>Node/Express<br/>REST API: /api/health-goals]
-    Data[(Persistent Data store<br/>Postgres / MongoDB)]
-    Events[Event Router / Message Bus]
+    Auth["Identity Service / OAuth2"]
+    API["Health Goal Microservice\nNode/Express\nREST API: /api/health-goals"]
+    Data["Persistent Data store\nPostgres / MongoDB"]
+    Events["Event Router / Message Bus"]
   end
 
   UI -->|API calls (REST JSON)| API
