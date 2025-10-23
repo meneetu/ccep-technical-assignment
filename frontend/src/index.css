@@ -1,0 +1,17 @@
+/* Using Tailwind via CDN; keep a few small helpers that don't require @apply */
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: #f3f4f6; /* tailwind's gray-100 */
+  color: #111827; /* tailwind's gray-900 */
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.container {
+  max-width: 48rem; /* 3xl */
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1rem;
+}
