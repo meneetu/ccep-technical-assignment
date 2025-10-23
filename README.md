@@ -4,7 +4,7 @@
 
 ## Phoolan
 
-**Phoolan:** ______Phoolan_____________
+**Phoolan:** ___________________
 
 
 ## This Project - Health Goal Microservice
@@ -85,10 +85,3 @@ npm install
 npm test
 ```
 
-If tests are not yet present, add Jest + supertest and create simple coverage around create/update validation and status codes.
-
-### Diagram
-See `docs/architecture.md` for a brief Mermaid diagram showing how this microservice fits into a MACH ecosystem.
-
----
-If you'd like, I can: add automated tests for the validation rules, convert backend validation to express-validator middleware, or add Dockerfiles and a docker-compose for local deployment. Tell me which you'd prefer next.
