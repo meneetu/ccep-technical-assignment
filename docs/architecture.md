@@ -12,11 +12,12 @@ flowchart LR
     Static[Static Assets / CDN]
   end
 
-  subgraph MACH[MACH Ecosystem]
+  subgraph MACH["MACH Ecosystem"]
     Auth[Identity Service / OAuth2]
-    API[Health Goal Microservice (Node/Express)\nREST API: /api/health-goals]
-    Data[(Persistent Data store)\n(Postgres / MongoDB)]
-    Events[Event Router / Message Bus]\n  end
+    API[Health Goal Microservice<br/>Node/Express<br/>REST API: /api/health-goals]
+    Data[(Persistent Data store<br/>Postgres / MongoDB)]
+    Events[Event Router / Message Bus]
+  end
 
   UI -->|API calls (REST JSON)| API
   UI -->|Static files served| Static
@@ -24,7 +25,7 @@ flowchart LR
   API -->|reads/writes| Data
   API -->|publishes events| Events
 
-
+  classDef service fill:#f8f9fa,stroke:#333,stroke-width:1;
   class API,Auth,Data,Events service;
 ```
 
