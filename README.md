@@ -2,9 +2,9 @@
 
 
 
-## Candidate Name
+## Phoolan
 
-**Candidate Name:** ___________________
+**Phoolan:** ___________________
 
 
 ---
@@ -83,7 +83,7 @@ Add clear documentation in your repo that explains:
 
 ## Getting Started
 - [ ] Fork this repository (`ccep-mach-microservice-exercise`) into your own GitHub account
-- [ ] Fill in your name at the top of this README under *Candidate Name*
+- [ ] Fill in your name at the top of this README under *Phoolan*
 - [ ] Implement your solution in the forked repository
 - [ ] Update the README with your instructions and design notes
 - [ ] Share the link to your completed repository
