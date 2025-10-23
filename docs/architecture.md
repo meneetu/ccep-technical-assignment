@@ -2,7 +2,7 @@
 
 This brief diagram shows how the Health Goal microservice fits into a MACH ecosystem. It highlights interactions between the Frontend (Consumer UI), the Health Goal microservice (API), and typical supporting services like Identity (Auth), an Event router, and a Data store (not implemented in this exercise).
 
-```mermaid
+
 flowchart LR
   subgraph Browser
     UI["Consumer UI (React)"]
@@ -27,7 +27,6 @@ flowchart LR
 
   classDef service fill:#f8f9fa,stroke:#333,stroke-width:1;
   class API,Auth,Data,Events service;
-```
 
 Notes:
 - In this exercise the backend uses an in-memory store (no `Data` service). In a production MACH architecture the microservice would persist data to a managed database and publish events to an event router for eventual consistency and integrations.
