@@ -1,5 +1,8 @@
 const mongoose = require('mongoose');
 
+// Align model's allowed statuses with the API validation rules
+const allowedStatuses = ['in-progress', 'completed', 'not-started'];
+
 const healthGoalSchema = new mongoose.Schema({
     title: {
         type: String,
@@ -11,8 +14,8 @@ const healthGoalSchema = new mongoose.Schema({
     },
     status: {
         type: String,
-        enum: ['pending', 'achieved', 'failed'],
-        default: 'pending',
+        enum: allowedStatuses,
+        default: 'not-started',
     },
 }, { timestamps: true });
 

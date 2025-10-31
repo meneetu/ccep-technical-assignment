@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import HealthGoalForm from '../components/HealthGoalForm';
+import HealthGoalForm from '../components/HealthGoalForm.jsx';
 import { fetchHealthGoals, deleteHealthGoal } from '../api/healthGoalApi';
 
-const HealthGoalsPage = () => {
+export const HealthGoalsPage = () => {
     const [healthGoals, setHealthGoals] = useState([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
@@ -12,7 +12,6 @@ const HealthGoalsPage = () => {
         setError('');
         try {
             const goals = await fetchHealthGoals();
-            console.log('Fetched health goals:', goals);
             setHealthGoals(goals);
         } catch (err) {
             console.error('Failed to fetch health goals', err);
@@ -58,7 +57,7 @@ const HealthGoalsPage = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="md:col-span-1">
-                        <div className="sticky top-6">
+                    <div className="sticky top-6">
                         <HealthGoalForm
                             onGoalCreated={handleGoalCreated}
                             editingGoal={editingGoal}

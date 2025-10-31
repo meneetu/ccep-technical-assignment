@@ -1,16 +1,20 @@
 
-Backend for Health Goals microservice. Run:
+Backend for Health Goals microservice.
 
-cd backend
-npm install
-cp .env   # edit values if needed
-npm start
+Quick start
 
-to run test excecute 
-npm test 
+1. cd backend
+2. npm install
+3. copy `.env.example` to `.env` and edit if needed
+4. npm start
 
-API will be available at http://localhost:5000/api/health-goals
+Run tests
 
-Environment variables
+	npm test
+
+API will be available at http://localhost:5000/api/health-goals (change PORT in .env)
+
+Main environment variables (see `.env.example`)
 - PORT: port to run the backend (default 5000)
 - FRONTEND_ORIGIN: origin to allow CORS (default http://localhost:3000)
+- RATE_LIMIT_WINDOW_MS / RATE_LIMIT_MAX: rate limiting config

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { createHealthGoal, updateHealthGoal } from '../api/healthGoalApi';
 
-const HealthGoalForm = ({ onGoalCreated, editingGoal, onCancelEdit }) => {
+export const HealthGoalForm = ({ onGoalCreated, editingGoal, onCancelEdit }) => {
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
     const [status, setStatus] = useState('in-progress');
@@ -34,8 +34,7 @@ const HealthGoalForm = ({ onGoalCreated, editingGoal, onCancelEdit }) => {
                 await updateHealthGoal(editingGoal.id, newGoal);
                 setSuccess('Health goal updated successfully.');
             } else {
-                let data = await createHealthGoal(newGoal);
-                console.log('Created goal:', data);
+                await createHealthGoal(newGoal);
                 setSuccess('Health goal created successfully.');
             }
 
@@ -45,12 +44,12 @@ const HealthGoalForm = ({ onGoalCreated, editingGoal, onCancelEdit }) => {
             setStatus('in-progress');
             setTimeout(() => setSuccess(''), 3000);
         } catch (err) {
-            setError('Failed to submit health goal. Please try again.');
+            setError(err.errors[0] || 'Submission failed.');
         } finally {
             setSubmitting(false);
         }
     };
-
+    console.log('Rendering HealthGoalForm, editingGoal:', editingGoal);
     return (
         <form onSubmit={handleSubmit} className="max-w-md mx-auto bg-white p-6 rounded shadow">
             <h2 className="text-2xl font-bold mb-4">{editingGoal ? 'Edit Health Goal' : 'Create Health Goal'}</h2>
@@ -62,7 +61,6 @@ const HealthGoalForm = ({ onGoalCreated, editingGoal, onCancelEdit }) => {
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    required
                     className="border p-2 rounded w-full"
                 />
             </div>
@@ -71,7 +69,6 @@ const HealthGoalForm = ({ onGoalCreated, editingGoal, onCancelEdit }) => {
                 <textarea
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    required
                     className="border p-2 rounded w-full"
                 />
             </div>
